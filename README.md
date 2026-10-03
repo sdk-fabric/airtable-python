@@ -15,28 +15,28 @@ from sdk.client import Client
 client = Client.build("[access_token]")
 
 # Retrieve the user's ID.
-response = client.meta().get_whoami()
+response = client.meta().getWhoami()
 
 # List records in a table.
-response = client.records().get_all("base_id", "table_id_or_name", "time_zone", "user_locale", 1, 1, "offset", "view", "sort", "filter_by_formula", "cell_format", "fields", True, "record_metadata")
+response = client.records().getAll("base_id", "table_id_or_name", "time_zone", "user_locale", 1, 1, "offset", "view", "sort", "filter_by_formula", "cell_format", "fields", True, "record_metadata")
 
 # Retrieve a single record.
 response = client.records().get("base_id", "table_id_or_name", "record_id")
 
 # Creates multiple records.
-response = client.records().create("base_id", "table_id_or_name", RecordCollection())
+response = client.records().create("base_id", "table_id_or_name", Record_Collection())
 
 # Updates a single record.
 response = client.records().replace("base_id", "table_id_or_name", "record_id", Record())
 
 # Updates up to 10 records, or upserts them when performUpsert is set.
-response = client.records().replace_all("base_id", "table_id_or_name", BulkUpdateRequest())
+response = client.records().replaceAll("base_id", "table_id_or_name", Bulk_Update_Request())
 
 # Updates a single record.
 response = client.records().update("base_id", "table_id_or_name", "record_id", Record())
 
 # Updates up to 10 records, or upserts them when performUpsert is set.
-response = client.records().update_all("base_id", "table_id_or_name", BulkUpdateRequest())
+response = client.records().updateAll("base_id", "table_id_or_name", Bulk_Update_Request())
 
 # Deletes a single record.
 response = client.records().delete("base_id", "table_id_or_name", "record_id")
@@ -54,7 +54,7 @@ response = client.tables().create("base_id", Table())
 response = client.tables().update("base_id", "table_id_or_name", Table())
 
 # Returns a list of comments for the record from newest to oldest.
-response = client.comments().get_all("base_id", "table_id_or_name", "record_id")
+response = client.comments().getAll("base_id", "table_id_or_name", "record_id")
 
 # Creates a comment on a record.
 response = client.comments().create("base_id", "table_id_or_name", "record_id", Comment())
